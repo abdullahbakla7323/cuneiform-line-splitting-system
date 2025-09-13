@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa - Cuneiform Satır Bölme Sistemi{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-cube"></i> Cuneiform Satır Bölme Sistemi
+            </h1>
+            <p class="lead">Splitting-1.txt metodları ile gelişmiş satır tespiti ve bölme</p>
+        </div>
+
+        <!-- Features -->
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Otomatik Tespit</h5>
+                        <p class="card-text">EasyOCR ile sol/sağ kenardaki satır numaralarını otomatik tespit eder</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-crop fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Özel Padding</h5>
+                        <p class="card-text">En üst/alt sınırlar sabit, orta satırlar genişletilmiş padding sistemi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-download fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">Ayrı İndirme</h5>
+                        <p class="card-text">Her satırı ayrı JPG dosyası olarak indirebilir veya ZIP ile toplu indir</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Form -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-upload"></i> Cuneiform Fotoğrafı Yükle
+                </h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <div class="mb-4">
+                        <label for="file" class="form-label">
+                            <i class="fas fa-image"></i> Fotoğraf Seçin
+                        </label>
+                        <input type="file" class="form-control form-control-lg" id="file" name="file" 
+                               accept="image/*" required>
+                        <div class="form-text">
+                            Desteklenen formatlar: PNG, JPG, JPEG, GIF, BMP, TIFF (Maksimum 16MB)
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Önemli:</strong> Fotoğrafta sol veya sağ kenarda satır numaraları bulunmalıdır.
+                            Sistem bu numaraları tespit ederek satırları otomatik böler.
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="uploadBtn">
+                            <i class="fas fa-magic"></i> Satır Bölme İşlemini Başlat
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- How it Works -->
+        <div class="card mt-5">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-cogs"></i> Nasıl Çalışır?
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>1. Satır Numarası Tespiti</h5>
+                        <p>Sol veya sağ kenardaki %15'lik alanı tarayarak satır numaralarını tespit eder.</p>
+                        
+                        <h5>2. Özel Padding Sistemi</h5>
+                        <ul>
+                            <li><strong>En Üst Satır:</strong> Üst sınır sabit (20px), alt sınır genişletildi (150px)</li>
+                            <li><strong>Orta Satırlar:</strong> Her iki sınır da genişletildi (150px)</li>
+                            <li><strong>En Alt Satır:</strong> Üst sınır genişletildi (150px), alt sınır sabit (20px)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>3. Çakışma Kontrolü</h5>
+                        <p>Satırlar arasında minimum 20px mesafe sağlar ve çakışmaları otomatik düzeltir.</p>
+                        
+                        <h5>4. Görselleştirme</h5>
+                        <p>Ana görselleştirme ve özet görselleştirme oluşturur, her satırı ayrı dosya olarak kaydeder.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Specs -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-line"></i> Teknik Özellikler
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="bg-primary text-white rounded p-3 mb-2">
+                            <i class="fas fa-eye fa-2x"></i>
+                        </div>
+                        <h6>OCR Motoru</h6>
+                        <small>EasyOCR + Tesseract</small>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-success text-white rounded p-3 mb-2">
+                            <i class="fas fa-ruler fa-2x"></i>
+                        </div>
+                        <h6>Minimum Mesafe</h6>
+                        <small>20px (neredeyse değecek)</small>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-info text-white rounded p-3 mb-2">
+                            <i class="fas fa-percentage fa-2x"></i>
+                        </div>
+                        <h6>Başarı Oranı</h6>
+                        <small>%43-%100 arası</small>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-warning text-white rounded p-3 mb-2">
+                            <i class="fas fa-file-image fa-2x"></i>
+                        </div>
+                        <h6>Çıktı Formatı</h6>
+                        <small>JPG + ZIP</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    const uploadBtn = document.getElementById('uploadBtn');
+    const fileInput = document.getElementById('file');
+    
+    if (fileInput.files.length === 0) {
+        e.preventDefault();
+        alert('Lütfen bir dosya seçin!');
+        return;
+    }
+    
+    // Upload butonunu devre dışı bırak
+    uploadBtn.disabled = true;
+    uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> İşleniyor...';
+    
+    // Form otomatik olarak submit olacak
+});
+</script>
+{% endblock %}
